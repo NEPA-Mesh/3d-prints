@@ -13,6 +13,7 @@ A red cross on a pull request is normal. It does not damage anything. The progra
 
 | The message contains | What to do |
 | --- | --- |
+| `The title of the pull request does not have the correct form` | Select **Edit** next to the title. Use this form: `feat(heltec): add solar case for v3`. |
 | `is missing. See _template/design.yaml` | Add that line to `design.yaml`. |
 | `is not valid YAML` | Compare your `design.yaml` with [the template](../_template/design.yaml). Usually a space or a colon is missing. |
 | `is not accepted. Use one of` | Use a license from the list in the message. Copy it exactly. |

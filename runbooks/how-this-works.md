@@ -32,6 +32,7 @@ The [diagram in the README](../README.md#how-this-repository-works) shows these 
 | Check | A program that examines each pull request |
 | Review | A maintainer looks at the pull request |
 | Merge | Your change goes into `main` |
+| Tag | A name for one version of the full repository, for example `v0.4.0`. Each merge gets a tag automatically. |
 | Revert | A new change that removes an old change |
 | Issue | A message to the maintainers: a question, a problem or a request |
 

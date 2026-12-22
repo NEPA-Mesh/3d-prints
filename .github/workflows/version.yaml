@@ -1,0 +1,48 @@
+name: Version
+
+# Each merge to main gets a new version tag. The tag is a snapshot of the whole
+# repository. The commit messages since the last tag give the number:
+# fix gives a patch, feat gives a minor version, "!" or BREAKING CHANGE gives a major
+# version. All other messages give a patch, so each merge gets a tag.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # push the tag
+
+# Tag one merge at a time.
+concurrency:
+  group: version
+  cancel-in-progress: false
+
+env:
+  SVU_VERSION: 3.4.1
+
+jobs:
+  tag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - name: Install svu
+        run: |
+          base="https://github.com/caarlos0/svu/releases/download/v${SVU_VERSION}"
+          file="svu_${SVU_VERSION}_linux_amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$base/$file"
+          curl -fsSL "$base/checksums.txt" | grep " $file\$" | sha256sum -c -
+          tar xzf "$file" svu
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Tag the next version
+        run: |
+          if [ -n "$(git tag --points-at HEAD 'v*')" ]; then
+            echo "This commit has a version tag."
+            exit 0
+          fi
+          version=$(svu next --always)
+          git tag "$version"
+          git push origin "refs/tags/$version"
+          echo "Version: $version" >> "$GITHUB_STEP_SUMMARY"

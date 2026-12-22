@@ -9,7 +9,7 @@ Is this your first time on GitHub? Use [this runbook](runbooks/add-a-design.md).
 3. Put your print files in the folder for their format: `3mf/`, `stl/` or `obj/`. One format is sufficient. Put the files that you can edit in `model/`. Remove the folders that you do not use.
 4. Complete `design.yaml`.
 5. Write a short `README.md`. Put a photo of the printed part in `images/` and show it in the `README.md`.
-6. Open a pull request.
+6. Open a pull request. Give it a title in this form: `feat(heltec): add solar case for v3`. Refer to [Title](#title).
 
 A program then examines the pull request and adds a `datapackage.json` to your design. You do not have to make this file. A maintainer reviews the design and merges it.
 
@@ -29,6 +29,19 @@ Use the [submission form](../../issues/new?template=submit-design.yml).
 - A design that fits all devices goes in `mounting/<design>/` or `antennas/<design>/`.
 
 The [`examples/`](examples/) folder shows the full directory structure.
+
+## Title
+
+The title of a pull request must be a [Conventional Commit](https://www.conventionalcommits.org): `<type>(<scope>): <description>`. The scope is the maker or the folder. The title makes the new version number of the repository:
+
+| Your change | Title | Version |
+| --- | --- | --- |
+| A new design | `feat(heltec): add solar case for v3` | `v1.2.0` becomes `v1.3.0` |
+| A correction | `fix(mounting): correct hole size of mast clamp` | `v1.2.0` becomes `v1.2.1` |
+| Text only | `docs(readme): correct a link` | `v1.2.0` becomes `v1.2.1` |
+| A change that makes older parts not fit | `feat(heltec)!: change screw size of solar case` | `v1.2.0` becomes `v2.0.0` |
+
+If the title is wrong, select **Edit** next to the title and correct it. The check starts again. Your commit messages can have any form.
 
 ## Rules
 

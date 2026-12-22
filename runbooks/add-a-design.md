@@ -41,9 +41,9 @@ For a design that fits one device, the folder must be in a model folder, and the
 2. Select **Add file**, then **Upload files**. If GitHub tells you to make a fork, make the fork. A fork is your own copy.
 3. Move your folder from your computer into the browser window. For a device, move the maker folder. If not, move the design folder.
 4. Make sure that the list shows the full path of each file, for example `heltec/v3/solar-case/design.yaml`.
-5. In the first text box, write what you add. Example: `feat(heltec): add solar case for v3`.
+5. In the first text box, write what you add. Example: `feat(heltec): add solar case for v3`. Use the same form: `feat`, the maker or the folder in parentheses, a colon, and what you add.
 6. Select **Propose changes**.
-7. Select **Create pull request**. Complete the checklist. Select **Create pull request** again.
+7. Select **Create pull request**. Make sure that the title has the form of step 5. Complete the checklist. Select **Create pull request** again.
 
 ### After you send it
 

@@ -9,6 +9,7 @@ name: Check designs
 on:
   pull_request_target:
     branches: [main]
+    types: [opened, reopened, synchronize, edited] # edited: the title changed
 
 permissions:
   contents: write # commit datapackage.json to the pull request
@@ -68,6 +69,11 @@ jobs:
             fi
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Check the title
+        if: ${{ !cancelled() }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: base/scripts/check_title.sh
       # A commit from this workflow does not start the workflow again. Thus this step
       # puts the result on the new commit.
       - name: Show the result on the pull request

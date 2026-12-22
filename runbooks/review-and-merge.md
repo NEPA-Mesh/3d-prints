@@ -27,7 +27,7 @@ You do not have to examine the license. The person who adds the design is respon
 
 1. In **Files changed**, open the review menu. Select **Approve** and send the review.
 2. Go back to the **Conversation** page.
-3. Select the merge button and confirm.
+3. Select **Squash and merge**. Make sure that the first text box shows the title of the pull request, then confirm. The title makes the version number.
 4. Thank the person.
 
 If you make a mistake, refer to [Undo a mistake](undo-a-mistake.md).
