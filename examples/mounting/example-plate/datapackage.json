@@ -1,7 +1,7 @@
 {
   "$schema": "https://manyfold.app/profiles/0.0/datapackage.json",
   "name": "example-plate",
-  "title": "Example plate",
+  "title": "Example mounting plate",
   "keywords": [
     "PETG"
   ],

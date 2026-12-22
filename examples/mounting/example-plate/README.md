@@ -1,4 +1,4 @@
-# Example plate
+# Example mounting plate
 
 This example shows a design that fits all devices. The part is a flat plate with four holes. It is not a tested mount.
 

@@ -54,6 +54,8 @@ for top in DESIGN_DIRS:
         for key in REQUIRED:
             if not data.get(key):
                 problem(meta, f"'{key}' is missing. See _template/design.yaml.")
+        if data.get("author") == "your-github-username":
+            problem(meta, "'author' has the example text. Write your GitHub name.")
         lic = data.get("license")
         if lic and lic not in LICENSES:
             problem(meta, f"license '{lic}' is not accepted. Use one of: {', '.join(sorted(LICENSES))}.")
