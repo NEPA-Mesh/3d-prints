@@ -2,3 +2,4 @@
 Thumbs.db
 *.gcode
 *.bgcode
+.claude/settings.local.json

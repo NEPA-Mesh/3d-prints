@@ -2,6 +2,10 @@
 
 This runbook is for maintainers. A person used the submission form, and you put the design in the repository.
 
+If you use Claude Code, open this repository in it and write `/accept-submission` and the number of the issue. It makes the folder and shows it to you. It asks before it opens a pull request. Read its report carefully: you are responsible for what you send.
+
+To do it yourself:
+
 1. Open [the list of issues](../../../issues) and select the submission.
 2. Write a comment that you will add the design. Then two maintainers do not do the same work.
 3. Download the attached files. If something is missing, ask for it in a comment.

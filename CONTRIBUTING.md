@@ -23,6 +23,10 @@ A red cross does not damage anything. Select **Details** next to the red cross. 
 
 Use the [submission form](../../issues/new?template=submit-design.yml).
 
+## If you use an agent
+
+You can use an agent, for example Claude Code, to prepare your design. [CLAUDE.md](CLAUDE.md) gives the rules for agents. Read all that the agent wrote before you send it. You are responsible for it.
+
 ## Location
 
 - A design for one device goes in `devices/<maker>/<model>/<design>/`. Examples: `devices/rak/wisblock-19007/`, `devices/seeed/sensecap-t1000e/`.
