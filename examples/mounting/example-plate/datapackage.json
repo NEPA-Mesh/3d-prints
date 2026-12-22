@@ -1,0 +1,51 @@
+{
+  "$schema": "https://manyfold.app/profiles/0.0/datapackage.json",
+  "name": "example-plate",
+  "title": "Example plate",
+  "keywords": [
+    "PETG"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "path": "https://spdx.org/licenses/CC-BY-SA-4.0.html"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "NEPA-Mesh",
+      "roles": [
+        "creator"
+      ],
+      "path": "https://github.com/NEPA-Mesh"
+    }
+  ],
+  "resources": [
+    {
+      "name": "3mf-example-plate-3mf",
+      "path": "3mf/example-plate.3mf",
+      "mediatype": "model/3mf"
+    },
+    {
+      "name": "stl-example-plate-stl",
+      "path": "stl/example-plate.stl",
+      "mediatype": "model/stl"
+    },
+    {
+      "name": "obj-example-plate-obj",
+      "path": "obj/example-plate.obj",
+      "mediatype": "model/obj"
+    },
+    {
+      "name": "model-example-plate-scad",
+      "path": "model/example-plate.scad",
+      "mediatype": "application/x-openscad"
+    },
+    {
+      "name": "images-example-plate-png",
+      "path": "images/example-plate.png",
+      "mediatype": "image/png"
+    }
+  ],
+  "image": "images/example-plate.png"
+}

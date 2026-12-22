@@ -1,0 +1,57 @@
+name: Submit a design
+description: Use this form if you do not use Git. A maintainer adds the design for you.
+title: "[Design] "
+labels: ["new design"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Design name
+      placeholder: Solar case for Heltec V3
+    validations:
+      required: true
+  - type: input
+    id: fits
+    attributes:
+      label: What device does it fit?
+      description: For a part that fits all devices, write "all".
+      placeholder: Heltec V3
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: If you are not sure, select the first license. With a "no selling" license, other persons can print the design free of charge, but they cannot sell it.
+      options:
+        - CC-BY-SA-4.0 (default)
+        - CC-BY-4.0
+        - CC0-1.0
+        - CC-BY-NC-SA-4.0 (no selling)
+        - CC-BY-NC-4.0 (no selling)
+    validations:
+      required: true
+  - type: input
+    id: remix_of
+    attributes:
+      label: Link to the original (for a remix only)
+      placeholder: https://www.printables.com/model/...
+  - type: textarea
+    id: files
+    attributes:
+      label: Files and photos
+      description: Attach your STL or 3MF files and a photo of the printed part. If GitHub does not accept a file type, put the files in a ZIP file.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Print notes
+      description: Give the material, the supports, the screws or inserts, and the settings that you used.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Sharing
+      options:
+        - label: I made this design, or its license allows me to share it here.
+          required: true

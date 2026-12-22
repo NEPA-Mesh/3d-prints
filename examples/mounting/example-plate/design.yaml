@@ -1,0 +1,9 @@
+name: Example plate
+author: NEPA-Mesh
+license: CC-BY-SA-4.0
+fits:
+  - all
+material: PETG
+supports: false
+hardware:
+  - 4x M4 screws

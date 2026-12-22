@@ -1,0 +1,83 @@
+name: Check designs
+
+# This workflow examines a pull request, makes the datapackage.json of each design
+# and commits it to the pull request.
+#
+# SECURITY: pull_request_target gives this workflow write access, also for a pull
+# request from a fork. Thus it runs only the scripts from main (base/). The files of
+# the pull request (pr/) are data. Do not add a step that runs or installs a file from pr/.
+on:
+  pull_request_target:
+    branches: [main]
+
+permissions:
+  contents: write # commit datapackage.json to the pull request
+  statuses: write # show the result on the new commit
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Get the scripts from main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: base
+          persist-credentials: false
+      - name: Get the files of the pull request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+          allow-unsafe-pr-checkout: true # safe here: no step runs these files
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - name: Check the designs
+        run: python base/scripts/check_designs.py pr
+      # Only for Manyfold. Refer to runbooks/manyfold.md.
+      - name: Make datapackage.json
+        run: python base/scripts/make_datapackages.py pr
+      - name: Commit datapackage.json to the pull request
+        id: commit
+        working-directory: pr
+        env:
+          TOKEN: ${{ github.token }}
+          HEAD_URL: ${{ github.server_url }}/${{ github.event.pull_request.head.repo.full_name }}.git
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git ls-files -z --modified --others -- 'datapackage.json' '*/datapackage.json' | xargs -0 -r git add -f --
+          if git diff --cached --quiet; then
+            echo "datapackage.json is up to date."
+          else
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --quiet -m 'chore(manyfold): update datapackage.json'
+            auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+            echo "::add-mask::$auth"
+            if ! git -c http.extraheader="AUTHORIZATION: basic $auth" push "$HEAD_URL" "HEAD:refs/heads/$HEAD_REF"; then
+              echo "::error::Cannot save datapackage.json to this pull request. Select 'Allow edits by maintainers' on the pull request, then run this check again."
+              exit 1
+            fi
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      # A commit from this workflow does not start the workflow again. Thus this step
+      # puts the result on the new commit.
+      - name: Show the result on the pull request
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.commit.outputs.sha || github.event.pull_request.head.sha }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+            -f state="$STATE" -f context="designs" -f target_url="$RUN_URL" \
+            -f description="$([ "$STATE" = success ] && echo 'The designs are ready for review' || echo 'Open Details to see what to correct')"

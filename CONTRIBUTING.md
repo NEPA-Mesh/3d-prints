@@ -1,0 +1,44 @@
+# Add a design
+
+Is this your first time on GitHub? Use [this runbook](runbooks/add-a-design.md). It uses only your browser.
+
+## Procedure
+
+1. Fork this repository.
+2. Copy the [`_template/`](_template/) folder to the correct location. Example: `devices/heltec/v3/solar-case/`.
+3. Put your print files in the folder for their format: `3mf/`, `stl/` or `obj/`. One format is sufficient. Put the files that you can edit in `model/`. Remove the folders that you do not use.
+4. Complete `design.yaml`.
+5. Write a short `README.md`. Put a photo of the printed part in `images/` and show it in the `README.md`.
+6. Open a pull request.
+
+A program then examines the pull request and adds a `datapackage.json` to your design. You do not have to make this file. A maintainer reviews the design and merges it.
+
+## If the check fails
+
+A red cross does not damage anything. Select **Details** next to the red cross. The program tells you which file to correct. Correct the file in the same pull request, and the program starts again.
+
+[This runbook](runbooks/correct-a-failed-check.md) gives each message and what to do. If you cannot correct the problem, write a comment in the pull request. A maintainer helps you.
+
+## If you do not use Git
+
+Use the [submission form](../../issues/new?template=submit-design.yml).
+
+## Location
+
+- A design for one device goes in `devices/<maker>/<model>/<design>/`. Examples: `devices/rak/wisblock-19007/`, `devices/seeed/sensecap-t1000e/`.
+- A design that fits all devices goes in `mounting/<design>/` or `antennas/<design>/`.
+
+The [`examples/`](examples/) folder shows the full directory structure.
+
+## Rules
+
+- **Give a license.** If you are not sure, use `CC-BY-SA-4.0`. The [README](README.md#licenses) lists the licenses that you can use.
+- **Share only designs that you have the right to share.** When you open a pull request, you share the design under the license that you selected.
+- **Give the original for a remix.** The license of the original must allow the remix. Put the link to the original in `remix_of`.
+- **Keep each file below 20 MB.** Use 3MF if possible. 3MF files are smaller than STL files.
+- **Use lowercase letters and dashes in folder names.** Do not use spaces.
+- **Use only these folder names in a design:** `3mf/`, `stl/`, `obj/`, `model/` and `images/`. Manyfold, the library software, shows a folder with a different name as a separate design.
+
+## Responsibility
+
+The person who adds a design is responsible for it. Maintainers check that the design is useful and that it prints. Maintainers do not check licenses.
