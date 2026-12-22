@@ -50,5 +50,5 @@ For a design that fits one device, the folder must be in a model folder, and the
 - The program adds a file with the name `datapackage.json` to your design. This is correct. Do not change it.
 - A green check mark tells you that the program found no problems.
 - A red cross tells you that you must correct something. Refer to [Correct a failed check](correct-a-failed-check.md).
-- A maintainer looks at the design and possibly asks a question. Answer in the pull request.
+- A maintainer makes sure that the files have the correct format and structure, and possibly asks a question. The maintainer does not examine the design itself. Answer in the pull request.
 - When the maintainer merges the pull request, your design is in the repository.

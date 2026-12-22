@@ -12,7 +12,7 @@ Thus you cannot break the shared folder when you propose a change.
 1. You make a design.
 2. You send it as a proposal. GitHub calls this a **pull request**.
 3. A program examines the proposal. It looks for missing data, large files and wrong folder names. It also adds one data file to your design. You do not have to do anything.
-4. A maintainer looks at the design.
+4. A maintainer makes sure that the files have the format and the structure of this repository. The maintainer does not examine the design itself.
 5. The maintainer accepts it. GitHub calls this a **merge**. The design is now in the shared folder, and all persons can download it.
 
 If something is wrong, you correct it in the same proposal. You do not have to start again.
@@ -30,9 +30,9 @@ The [diagram in the README](../README.md#how-this-repository-works) shows these 
 | Commit | One saved change, with a short note that tells what changed |
 | Pull request ("PR") | A proposal to put your change into `main` |
 | Check | A program that examines each pull request |
-| Review | A maintainer looks at the pull request |
+| Review | A maintainer makes sure that the pull request has the correct format and structure |
 | Merge | Your change goes into `main` |
-| Tag | A name for one version of the full repository, for example `v0.4.0`. Each merge gets a tag automatically. |
+| Tag | A name for one version of the full repository, for example `v0.4.0`. Each merge gets a tag automatically. Refer to [Versions and tags](versions-and-tags.md). |
 | Revert | A new change that removes an old change |
 | Issue | A message to the maintainers: a question, a problem or a request |
 

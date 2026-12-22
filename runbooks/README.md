@@ -7,6 +7,7 @@ A runbook tells you how to do one task, step by step. You do not have to know Gi
 - [How this works](how-this-works.md): start here.
 - [Add a design](add-a-design.md)
 - [Correct a failed check](correct-a-failed-check.md)
+- [Versions and tags](versions-and-tags.md)
 
 **For maintainers**
 
