@@ -1,0 +1,11 @@
+# Copy this folder to where your design belongs, then fill this in.
+name: Solar case for Heltec V3          # required
+author: your-github-username            # required
+license: CC-BY-SA-4.0                   # required, see README for the accepted list
+fits:                                   # required: which devices it fits
+  - Heltec V3
+material: PETG                          # optional: what you printed it in
+supports: false                         # optional: does it need supports?
+hardware:                               # optional: screws, inserts, magnets
+  - 4x M3x8 screws
+remix_of:                               # required only for a remix: link to the original

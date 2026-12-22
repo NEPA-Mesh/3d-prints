@@ -1,0 +1,52 @@
+{
+  "$schema": "https://manyfold.app/profiles/0.0/datapackage.json",
+  "name": "example-case",
+  "title": "Example case",
+  "keywords": [
+    "Example model",
+    "PETG"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "path": "https://spdx.org/licenses/CC-BY-SA-4.0.html"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "NEPA-Mesh",
+      "roles": [
+        "creator"
+      ],
+      "path": "https://github.com/NEPA-Mesh"
+    }
+  ],
+  "resources": [
+    {
+      "name": "3mf-example-case-3mf",
+      "path": "3mf/example-case.3mf",
+      "mediatype": "model/3mf"
+    },
+    {
+      "name": "stl-example-case-stl",
+      "path": "stl/example-case.stl",
+      "mediatype": "model/stl"
+    },
+    {
+      "name": "obj-example-case-obj",
+      "path": "obj/example-case.obj",
+      "mediatype": "model/obj"
+    },
+    {
+      "name": "model-example-case-scad",
+      "path": "model/example-case.scad",
+      "mediatype": "application/x-openscad"
+    },
+    {
+      "name": "images-example-case-png",
+      "path": "images/example-case.png",
+      "mediatype": "image/png"
+    }
+  ],
+  "image": "images/example-case.png"
+}

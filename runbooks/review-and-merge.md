@@ -1,0 +1,33 @@
+# Review and merge a design
+
+This runbook is for maintainers. You can do this for each design that you did not add yourself.
+
+## Review
+
+1. Open [the list of pull requests](../../../pulls) and select one.
+2. Make sure that the check has a green check mark. If not, help the person. Refer to [Correct a failed check](correct-a-failed-check.md).
+3. Open **Files changed** and answer these questions:
+   - Is the design in the correct folder?
+   - Does the `README.md` tell what it is?
+   - Is there a photo of the printed part?
+   - Does the part look useful, and can a person print it?
+4. If the pull request changes `.github/` or `scripts/`, stop. These files control the checks. Ask a maintainer who knows them.
+
+You do not have to examine `datapackage.json`. A program makes it.
+
+You do not have to examine the license. The person who adds the design is responsible for it.
+
+## Ask for a change
+
+1. In **Files changed**, open the review menu.
+2. Write what the person must change. Be friendly and specific.
+3. Select **Request changes** and send the review.
+
+## Accept
+
+1. In **Files changed**, open the review menu. Select **Approve** and send the review.
+2. Go back to the **Conversation** page.
+3. Select the merge button and confirm.
+4. Thank the person.
+
+If you make a mistake, refer to [Undo a mistake](undo-a-mistake.md).
