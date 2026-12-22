@@ -41,4 +41,4 @@ The [`examples/`](examples/) folder shows the full directory structure.
 
 ## Responsibility
 
-The person who adds a design is responsible for it. Maintainers check that the design is useful and that it prints. Maintainers do not check licenses.
+The person who adds a design is responsible for it. Maintainers check that the design is useful and that it prints. Maintainers do not check licenses. [MAINTAINERS.md](MAINTAINERS.md) tells what maintainers do.
