@@ -11,7 +11,7 @@ This runbook is for maintainers. You can do this for each design that you did no
    - Does the `README.md` tell what it is?
    - Is there a photo of the printed part?
    - Does the part look useful, and can a person print it?
-4. If the pull request changes `.github/` or `scripts/`, stop. These files control the checks. Ask a maintainer who knows them.
+4. If the pull request changes `.github/`, `scripts/`, `.claude/` or `CLAUDE.md`, stop. These files control the checks and the agents. Ask a maintainer who knows them.
 
 You do not have to examine `datapackage.json`. A program makes it.
 
