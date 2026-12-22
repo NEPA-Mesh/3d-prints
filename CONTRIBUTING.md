@@ -11,7 +11,7 @@ Is this your first time on GitHub? Use [this runbook](runbooks/add-a-design.md).
 5. Write a short `README.md`. Put a photo of the printed part in `images/` and show it in the `README.md`.
 6. Open a pull request. Give it a title in this form: `feat(heltec): add solar case for v3`. Refer to [Title](#title).
 
-A program then examines the pull request and adds a `datapackage.json` to your design. You do not have to make this file. A maintainer reviews the design and merges it.
+A program then examines the pull request and adds a `datapackage.json` to your design. You do not have to make this file. A maintainer makes sure that the files have the format and the structure of this repository, and then merges them. The maintainer does not review the design itself.
 
 ## If the check fails
 
@@ -36,7 +36,7 @@ The [`examples/`](examples/) folder shows the full directory structure.
 
 ## Title
 
-The title of a pull request must be a [Conventional Commit](https://www.conventionalcommits.org): `<type>(<scope>): <description>`. The scope is the maker or the folder. The title makes the new version number of the repository:
+The title of a pull request must be a [Conventional Commit](https://www.conventionalcommits.org): `<type>(<scope>): <description>`. The scope is the maker or the folder. The title makes the new [version number](runbooks/versions-and-tags.md) of the repository:
 
 | Your change | Title | Version |
 | --- | --- | --- |
@@ -58,4 +58,4 @@ If the title is wrong, select **Edit** next to the title and correct it. The che
 
 ## Responsibility
 
-The person who adds a design is responsible for it. Maintainers check that the design is useful and that it prints. Maintainers do not check licenses. [MAINTAINERS.md](MAINTAINERS.md) tells what maintainers do.
+The person who adds a design is responsible for it. Maintainers check only the format and the structure of the files. They do not check if the design is good, if it fits, if it prints or if it is safe. They do not check licenses. [MAINTAINERS.md](MAINTAINERS.md) tells what maintainers do.

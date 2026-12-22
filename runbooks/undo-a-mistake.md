@@ -21,11 +21,7 @@ The old version is back when the new pull request merges.
 
 ## Get an old version of the full repository
 
-Each merge makes a version tag. The tag keeps the full repository as it was after that merge.
-
-1. Open [the list of tags](../../../tags).
-2. Find the version that you want. The date helps you.
-3. Select **zip** to download it.
+Each merge makes a tag, which keeps the full repository as it was. Refer to [Versions and tags](versions-and-tags.md).
 
 ## Close a pull request that you do not need
 

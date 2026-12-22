@@ -4,7 +4,7 @@ The members of the GitHub team `@NEPA-Mesh/maintainers` maintain this repository
 
 ## What a maintainer does
 
-- Reviews and merges designs. One approval is sufficient. A maintainer does not approve their own pull request.
+- Makes sure that each pull request has the format and the structure of this repository, and merges it. One approval is sufficient. A maintainer does not approve their own pull request.
 - Helps people when a check fails.
 - Adds designs from the submission form.
 - Removes a design when its owner asks.
@@ -13,7 +13,7 @@ There is more than one maintainer, so that a design does not wait for one person
 
 ## What a maintainer does not do
 
-A maintainer does not check licenses and is not responsible for a design that they approve. The person who adds the design is responsible for it.
+A maintainer does not review the design itself: if it is good, if it fits, if it prints or if it is safe. A maintainer does not check licenses. A maintainer is not responsible for a design that they approve. The person who adds the design is responsible for it.
 
 ## Ask a maintainer
 

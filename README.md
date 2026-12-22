@@ -23,6 +23,8 @@ The [`examples/`](examples/) folder shows the full directory structure.
 
 GitHub shows STL files as 3D previews in the browser.
 
+The maintainers check the format of each design, but they do not test the design. Make sure that a part is correct for your device before you use it.
+
 ## Licenses
 
 Each design has a license. The `license` field in `design.yaml` gives the license.
@@ -54,7 +56,7 @@ flowchart TD
     check -->|"something is missing"| fix["You correct it"]
     fix --> check
     check -->|"all is correct"| data["The program adds<br/>datapackage.json"]
-    data --> review["A maintainer reviews<br/>and merges"]
+    data --> review["A maintainer checks the format<br/>and merges"]
     review --> repo[("This repository")]
     repo --> github["Download from GitHub"]
     repo -.->|"not set up yet"| manyfold["Manyfold: the library website<br/>with pictures, tags and search"]
