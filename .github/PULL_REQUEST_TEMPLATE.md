@@ -1,3 +1,5 @@
+<!-- Title: use this form: feat(heltec): add solar case for v3 -->
+
 ## Design
 
 <!-- Write one line. Tell what the design is and which device it fits. -->
