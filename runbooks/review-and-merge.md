@@ -4,6 +4,8 @@ This runbook is for maintainers. You can do this for each design that you did no
 
 **You review the format, not the design.** You make sure that the files fit the structure of this repository. You do not decide if the design is good, if it fits the device, if it prints or if it is safe. The person who adds the design is responsible for that.
 
+**If you use Claude Code,** open this repository in it and write `/review-pull-request` and the number of the pull request. It does the steps of the review and writes a draft for you. It does not approve or merge. You do that.
+
 ## Review
 
 1. Open [the list of pull requests](../../../pulls) and select one.
