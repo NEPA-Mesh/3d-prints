@@ -11,7 +11,7 @@ Thus you cannot break the shared folder when you propose a change.
 
 1. You make a design.
 2. You send it as a proposal. GitHub calls this a **pull request**.
-3. A program examines the proposal. It looks for missing data, large files and wrong folder names. It also adds one data file to your design. You do not have to do anything.
+3. A program examines the proposal. It looks for missing data, large files and wrong folder names. It also removes hidden data from your photos and adds one data file to your design. You do not have to do anything.
 4. A maintainer makes sure that the files have the format and the structure of this repository. The maintainer does not examine the design itself.
 5. The maintainer accepts it. GitHub calls this a **merge**. The design is now in the shared folder, and all persons can download it.
 
