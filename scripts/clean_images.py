@@ -4,6 +4,11 @@
 
 The script keeps only the parts of a file that a program must have to show the picture. It removes
 all other parts, also parts that it does not know. The picture does not lose quality.
+
+    python3 clean_images.py photo.jpg folder    clean these photos and folders
+    python3 clean_images.py                     clean all images in this repository
+
+It needs only Python. It replaces each file. Refer to runbooks/clean-photos.md.
 """
 import os
 import struct
@@ -11,8 +16,6 @@ import sys
 import zlib
 from pathlib import Path
 
-# The folder to clean. Default: this repository.
-ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent.parent).resolve()
 CAN_CLEAN = {".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".apng", ".webp", ".gif"}
 CANNOT_CLEAN = {".heic", ".heif", ".hif", ".avif", ".jxl", ".jp2", ".tif", ".tiff", ".bmp", ".psd",
                 ".dng", ".raw", ".cr2", ".cr3", ".nef", ".arw", ".orf", ".rw2", ".raf"}
@@ -172,20 +175,31 @@ def cleaner(data):
     return None
 
 
-def main():
-    failed = False
-    for folder, subfolders, names in os.walk(ROOT):
+def images(target):
+    """Give each file in a folder. Do not follow links: they can point to a file outside the folder."""
+    if target.is_file():
+        yield target
+    for folder, subfolders, names in os.walk(target):
         subfolders[:] = sorted(name for name in subfolders if name != ".git")
         for path in sorted(Path(folder) / name for name in names):
-            # A link can point to a file outside the folder. check_designs.py rejects links.
-            if path.is_symlink() or not path.is_file():
-                continue
-            where, suffix = path.relative_to(ROOT), path.suffix.lower()
+            if path.is_file() and not path.is_symlink():
+                yield path
+
+
+def main():
+    targets = [Path(name) for name in sys.argv[1:]] or [Path(__file__).resolve().parent.parent]
+    failed = False
+    for target in targets:
+        if not target.exists():
+            print(f"- {target}: there is no file or folder with this name.")
+            failed = True
+        for path in images(target):
+            where = path if path == target else path.relative_to(target)
             data = path.read_bytes()
             clean = cleaner(data)
             if clean is None:
-                if suffix in CAN_CLEAN | CANNOT_CLEAN:
-                    print(f"- {where}: cannot remove hidden data from this type of image. Save it as JPEG or PNG.")
+                if path == target or path.suffix.lower() in CAN_CLEAN | CANNOT_CLEAN:
+                    print(f"- {where}: cannot remove hidden data from this type of file. Save it as JPEG or PNG.")
                     failed = True
                 continue
             try:

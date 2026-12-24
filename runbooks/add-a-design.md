@@ -31,9 +31,7 @@ The [examples](../examples/) show how a completed folder looks.
 
 ### Hidden data in photos
 
-A phone writes hidden data in a photo: the location, the date and the phone model. The program removes this data from the photos in your pull request. But GitHub keeps the original photo in the history of the pull request, and all persons can see it there. Thus remove the location before you send a photo. One method: turn off the location for the camera, then take the photo.
-
-If you have Python, you can use the same program on your computer: `python3 scripts/clean_images.py`.
+A phone writes hidden data in a photo: the location, the date and the phone model. The program removes this data from the photos in your pull request. But GitHub keeps the original photo in the history of the pull request, and all persons can see it there. Thus [remove the hidden data](clean-photos.md) before you send a photo.
 
 ### Put the folder in its location
 

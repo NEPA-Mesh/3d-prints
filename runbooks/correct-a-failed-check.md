@@ -24,7 +24,7 @@ A red cross on a pull request is normal. It does not damage anything. The progra
 | `file is over 20 MB` | Export the part as 3MF, or decrease the detail of the mesh. |
 | `the design has no files in` | Put your files in `3mf`, `stl`, `obj`, `model` or `images`. |
 | `is a symbolic link` | Replace the link with a normal file. |
-| `cannot remove hidden data from this type of image` | Save the photo as JPEG or PNG. iPhone photos are often HEIC files. |
+| `cannot remove hidden data from this type of file` | Save the photo as JPEG or PNG. iPhone photos are often HEIC files. |
 | `cannot read this image` | The image is damaged. Export it again as JPEG or PNG. |
 | `Cannot save the clean images and datapackage.json to this pull request` | On the right side of your pull request, select **Allow edits by maintainers**. Then ask a maintainer to run the check again. If your copy belongs to an organization, GitHub does not allow this: make the copy on your personal account. |
 | `cannot make datapackage.json` | Correct the other messages first. Usually a line in `design.yaml` is missing. |
