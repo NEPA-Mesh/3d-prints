@@ -32,9 +32,10 @@ A wrong fact can make a person print a part that does not fit. If you do not kno
 
 ## Before you show your work
 
-Run the check from the top of the repository. It needs Python and `pyyaml`:
+Run these programs from the top of the repository. The first removes hidden data, such as the location, from the images. Do this before you commit: GitHub keeps the original of each photo that you push. The second checks the designs. It needs `pyyaml`:
 
 ```bash
+python3 scripts/clean_images.py
 python3 scripts/check_designs.py
 ```
 

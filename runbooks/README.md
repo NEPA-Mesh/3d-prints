@@ -1,11 +1,12 @@
 # Runbooks
 
-A runbook tells you how to do one task, step by step. You do not have to know Git. All steps use your browser.
+A runbook tells you how to do one task, step by step. You do not have to know Git. The steps use your browser. Only [Remove hidden data from photos](clean-photos.md) also uses a program on your computer.
 
 **For everyone**
 
 - [How this works](how-this-works.md): start here.
 - [Add a design](add-a-design.md)
+- [Remove hidden data from photos](clean-photos.md)
 - [Correct a failed check](correct-a-failed-check.md)
 - [Versions and tags](versions-and-tags.md)
 

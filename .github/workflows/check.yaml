@@ -1,7 +1,7 @@
 name: Check designs
 
-# This workflow examines a pull request, makes the datapackage.json of each design
-# and commits it to the pull request.
+# This workflow examines a pull request, removes hidden data from its images and makes
+# the datapackage.json of each design. It commits the results to the pull request.
 #
 # SECURITY: pull_request_target gives this workflow write access, also for a pull
 # request from a fork. Thus it runs only the scripts from main (base/). The files of
@@ -12,7 +12,7 @@ on:
     types: [opened, reopened, synchronize, edited] # edited: the title changed
 
 permissions:
-  contents: write # commit datapackage.json to the pull request
+  contents: write # commit clean images and datapackage.json to the pull request
   statuses: write # show the result on the new commit
 
 concurrency:
@@ -40,31 +40,44 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
-      - run: pip install pyyaml==6.0.2
+      # This is before the other checks, so that a photo gets clean also when they fail.
+      - name: Remove hidden data from the images
+        run: python base/scripts/clean_images.py pr
+      - name: Install the YAML library
+        if: ${{ !cancelled() }}
+        run: pip install pyyaml==6.0.2
       - name: Check the designs
+        if: ${{ !cancelled() }}
         run: python base/scripts/check_designs.py pr
       # Only for Manyfold. Refer to runbooks/manyfold.md.
       - name: Make datapackage.json
         run: python base/scripts/make_datapackages.py pr
-      - name: Commit datapackage.json to the pull request
+      - name: Commit the results to the pull request
         id: commit
+        if: ${{ !cancelled() }}
         working-directory: pr
         env:
           TOKEN: ${{ github.token }}
           HEAD_URL: ${{ github.server_url }}/${{ github.event.pull_request.head.repo.full_name }}.git
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          git ls-files -z --modified --others -- 'datapackage.json' '*/datapackage.json' | xargs -0 -r git add -f --
-          if git diff --cached --quiet; then
-            echo "datapackage.json is up to date."
-          else
-            git -c user.name='github-actions[bot]' \
+          before=$(git rev-parse HEAD)
+          commit() {
+            git diff --cached --quiet || git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit --quiet -m 'chore(manyfold): update datapackage.json'
+              commit --quiet -m "$1"
+          }
+          git add -u -- . ':(exclude,glob)**/datapackage.json'
+          commit 'chore(images): remove hidden data'
+          git ls-files -z --modified --others -- 'datapackage.json' '*/datapackage.json' | xargs -0 -r git add -f --
+          commit 'chore(manyfold): update datapackage.json'
+          if [ "$(git rev-parse HEAD)" = "$before" ]; then
+            echo "The pull request is up to date."
+          else
             auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
             echo "::add-mask::$auth"
             if ! git -c http.extraheader="AUTHORIZATION: basic $auth" push "$HEAD_URL" "HEAD:refs/heads/$HEAD_REF"; then
-              echo "::error::Cannot save datapackage.json to this pull request. Select 'Allow edits by maintainers' on the pull request, then run this check again."
+              echo "::error::Cannot save the clean images and datapackage.json to this pull request. Select 'Allow edits by maintainers' on the pull request, then run this check again."
               exit 1
             fi
           fi

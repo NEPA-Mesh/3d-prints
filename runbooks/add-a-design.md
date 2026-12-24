@@ -23,11 +23,15 @@ With this method, the history shows you as the person who added the design.
 5. Put your files in the correct folders:
    - `3mf`, `stl` or `obj`: files that are ready to print. One format is sufficient.
    - `model`: files that you can edit.
-   - `images`: a photo of the printed part. Use the name `photo.jpg`.
+   - `images`: a photo of the printed part. Use the name `photo.jpg`. Refer to [Hidden data in photos](#hidden-data-in-photos).
 6. Open `design.yaml` in a text editor. Replace the example data with your data. Delete the optional lines that you do not use.
 7. Open `README.md` in a text editor. Tell what the design is and how you printed it.
 
 The [examples](../examples/) show how a completed folder looks.
+
+### Hidden data in photos
+
+A phone writes hidden data in a photo: the location, the date and the phone model. The program removes this data from the photos in your pull request. But GitHub keeps the original photo in the history of the pull request, and all persons can see it there. Thus [remove the hidden data](clean-photos.md) before you send a photo.
 
 ### Put the folder in its location
 
@@ -47,6 +51,7 @@ For a design that fits one device, the folder must be in a model folder, and the
 
 ### After you send it
 
+- The program removes hidden data from your photos. If it finds some, it adds a commit to your pull request.
 - The program adds a file with the name `datapackage.json` to your design. This is correct. Do not change it.
 - A green check mark tells you that the program found no problems.
 - A red cross tells you that you must correct something. Refer to [Correct a failed check](correct-a-failed-check.md).

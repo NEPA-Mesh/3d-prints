@@ -75,7 +75,7 @@ Use lowercase letters and dashes. If the folder is already there, stop and ask i
 5. Complete `design.yaml` with the facts. Delete the optional lines that have no fact. Do not keep the example data.
 6. Write `README.md`: what the design is, the photo and the print notes. Use only the facts of the submission. Remove the example text.
 7. Delete the folders that you do not use, and the `.gitkeep` files.
-8. Remove the location data from the photos, for example with `exiftool -gps:all= -overwrite_original <file>`. If you cannot do this, tell the maintainer.
+8. Remove the hidden data from the photos: `python3 scripts/clean_images.py`. Do this before you commit. If it fails, tell the maintainer.
 9. Look at each photo. If it shows an address, a face or a license plate, tell the maintainer.
 
 Do not make `datapackage.json`. The pull request check makes it.
